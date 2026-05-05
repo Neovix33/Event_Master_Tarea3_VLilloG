@@ -1,8 +1,11 @@
 package com.example.event_master_tarea2_vlillog.ui.theme.components
 
 import androidx.compose.runtime.mutableStateListOf
+import javax.inject.Inject
+import javax.inject.Singleton
 
-object CategoryRepository {
+@Singleton
+class CategoryRepository @Inject constructor() {
 
     val categories = mutableStateListOf(
         Category("Música"),

@@ -21,7 +21,9 @@ import androidx.navigation.NavHostController
 import com.example.event_master_tarea2_vlillog.ui.theme.theme.Event_Master_Tarea2_VLilloGTheme
 import com.example.event_master_tarea2_vlillog.ui.theme.navigation.Navigation
 import com.example.event_master_tarea2_vlillog.ui.theme.navigation.NewCategoria
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,4 +53,3 @@ fun BottomBar(navController: NavHostController) {
         }
     }
 }
-

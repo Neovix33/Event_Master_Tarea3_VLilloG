@@ -4,10 +4,15 @@ import androidx.lifecycle.ViewModel
 import com.example.event_master_tarea2_vlillog.ui.theme.components.Category
 import com.example.event_master_tarea2_vlillog.ui.theme.components.CategoryRepository
 import com.example.event_master_tarea2_vlillog.ui.theme.components.Event
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class EventViewModel : ViewModel() {
+@HiltViewModel
+class EventViewModel @Inject constructor(
+    private val repository: CategoryRepository
+) : ViewModel() {
 
-    val categories = CategoryRepository.categories
+    val categories = repository.categories
 
     init {
         if (categories.isNotEmpty()) {
