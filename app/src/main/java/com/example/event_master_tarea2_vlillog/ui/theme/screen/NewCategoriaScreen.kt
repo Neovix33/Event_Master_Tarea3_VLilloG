@@ -19,7 +19,7 @@ import com.example.event_master_tarea2_vlillog.ui.theme.viewmodel.EventViewModel
 fun NewCategoriaScreen(navController: NavHostController, viewModel: EventViewModel) {
 
     var categoryName by remember { mutableStateOf("") }
-    var showError by remember { mutableStateOf(false) }
+    val isNameValid = categoryName.isNotBlank()
 
     Column(
         modifier = Modifier
@@ -39,33 +39,22 @@ fun NewCategoriaScreen(navController: NavHostController, viewModel: EventViewMod
 
         TextField(
             value = categoryName,
-            onValueChange = { 
-                categoryName = it
-                if (it.isNotEmpty()) showError = false
-            },
+            onValueChange = { categoryName = it },
             label = { Text(stringResource(id = R.string.Nombre_categoria)) },
-            isError = showError,
-            supportingText = {
-                if (showError) {
-                    Text(
-                        text = stringResource(id = R.string.Error_vacio),
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
-            }
+            isError = !isNameValid && categoryName.isNotEmpty(),
+            singleLine = true
         )
 
         Spacer(modifier = Modifier.size(20.dp))
 
         Button(
             onClick = {
-                if(categoryName.trim().isNotEmpty()) {
+                if(isNameValid) {
                     viewModel.addCategory(categoryName.trim())
                     navController.popBackStack()
-                } else {
-                    showError = true
                 }
-            }
+            },
+            enabled = isNameValid // Bloquea el botón si está vacío
         ) {
             Icon(Icons.Default.CheckCircle, contentDescription = "Guardar")
             Spacer(modifier = Modifier.width(8.dp))
